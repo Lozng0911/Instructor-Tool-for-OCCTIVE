@@ -1,1 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCCTIVE · Interactive Question Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --purple:#6D63E0;--purple-light:#EEEDFE;--purple-mid:#AFA9EC;--purple-dark:#3C3489;
+  --teal:#1D9E75;--teal-light:#E1F5EE;--teal-dark:#085041;
+  --coral:#D85A30;--coral-light:#FAECE7;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --gray-50:#F8F8F6;--gray-100:#EDEDEA;--gray-200:#D3D1C7;--gray-500:#888780;--gray-800:#2C2C2A;
+  --white:#FFFFFF;
+  --text:#1a1a18;--text-muted:#6b6b67;--text-hint:#9d9d99;
+  --border:0.5px solid #E0DED6;--border-md:1px solid #D3D1C7;
+  --radius:8px;--radius-lg:12px;--radius-xl:16px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04);
+}
+html,body{height:100%;font-family:'Inter',system-ui,sans-serif;font-size:15px;color:var(--text);background:var(--gray-50);line-height:1.55}
 
+/* NAV */
+.topbar{display:flex;align-items:center;gap:0;background:var(--white);border-bottom:var(--border-md);padding:0 24px;position:sticky;top:0;z-index:100}
+.logo{font-size:17px;font-weight:600;color:var(--purple-dark);letter-spacing:-.02em;padding:14px 0;margin-right:24px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo-badge{background:var(--purple);color:#fff;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;letter-spacing:.04em}
+.nav-tabs{display:flex;gap:0;height:100%}
+.nav-tab{padding:14px 18px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text-muted);background:none;border-top:none;border-left:none;border-right:none;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:all .15s}
+.nav-tab.active{color:var(--purple);border-bottom-color:var(--purple)}
+.nav-tab:hover:not(.active){color:var(--text)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.role-badge{font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;cursor:pointer;border:var(--border-md);background:var(--gray-50);color:var(--text-muted);transition:all .12s}
+.role-badge.active{background:var(--purple-light);color:var(--purple-dark);border-color:var(--purple-mid)}
+
+/* LAYOUT */
+.page{display:none}.page.active{display:block}
+.container{max-width:1100px;margin:0 auto;padding:28px 24px}
+.two-col{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.two-even{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--radius-lg);border:var(--border-md);padding:20px}
+.card-sm{background:var(--white);border-radius:var(--radius);border:var(--border-md);padding:14px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-label{font-size:11px;font-weight:600;color:var(--text-hint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+
+/* SIDEBAR */
+.sidebar-card{background:var(--white);border-radius:var(--radius-lg);border:var(--border-md);padding:16px;position:sticky;top:72px}
+.video-item{padding:10px 12px;border-radius:var(--radius);cursor:pointer;border:var(--border);margin-bottom:6px;transition:all .12s;background:var(--white)}
+.video-item:hover{border-color:var(--purple-mid);background:var(--purple-light)}
+.video-item.active{border-color:var(--purple);background:var(--purple-light)}
+.video-item .vi-title{font-size:13px;font-weight:500;color:var(--text);line-height:1.35}
+.video-item .vi-meta{font-size:11px;color:var(--text-muted);margin-top:3px;display:flex;align-items:center;gap:6px}
+.vi-cat{font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:.04em}
+
+/* BADGES */
+.badge{font-size:11px;font-weight:500;padding:3px 8px;border-radius:5px;display:inline-flex;align-items:center;gap:4px}
+.badge-purple{background:var(--purple-light);color:var(--purple-dark)}
+.badge-teal{background:var(--teal-light);color:var(--teal-dark)}
+.badge-amber{background:var(--amber-light);color:var(--amber)}
+.badge-coral{background:var(--coral-light);color:var(--coral)}
+.badge-gray{background:var(--gray-100);color:var(--gray-500)}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;border:var(--border-md);background:var(--white);color:var(--text);transition:all .12s;display:inline-flex;align-items:center;gap:7px;font-family:inherit}
+.btn:hover{background:var(--gray-50)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--purple);color:#fff;border-color:var(--purple)}
+.btn-primary:hover{background:var(--purple-dark);border-color:var(--purple-dark)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-ghost{border-color:transparent;background:transparent}
+.btn-ghost:hover{background:var(--gray-100)}
+.btn-icon{padding:7px;border-radius:var(--radius);border:var(--border-md);background:var(--white);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .12s;color:var(--text-muted)}
+.btn-icon:hover{background:var(--gray-50);color:var(--text)}
+
+/* FORM ELEMENTS */
+.input{width:100%;border:var(--border-md);border-radius:var(--radius);padding:9px 12px;font-size:13px;font-family:inherit;color:var(--text);background:var(--white);transition:border .12s}
+.input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(109,99,224,.12)}
+textarea.input{resize:vertical;min-height:72px;line-height:1.5}
+select.input{cursor:pointer}
+.input-label{font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:6px;display:block}
+
+/* TIMELINE */
+.timeline-wrap{padding:16px;background:var(--gray-50);border-radius:var(--radius-lg);border:var(--border-md)}
+.timeline-bar{height:8px;background:var(--gray-200);border-radius:4px;position:relative;margin:12px 0 6px}
+.timeline-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--purple) 0%,var(--purple-mid) 100%);transition:width .3s}
+.t-marker{position:absolute;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2.5px solid var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;box-shadow:var(--shadow-md);transition:transform .12s;z-index:2}
+.t-marker:hover{transform:translate(-50%,-50%) scale(1.15)}
+.t-marker-purple{background:var(--purple)}
+.t-marker-teal{background:var(--teal)}
+.timeline-ruler{display:flex;justify-content:space-between;font-size:10px;color:var(--text-hint);margin-top:6px}
+
+/* MC OPTIONS */
+.mc-option{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:var(--radius);border:var(--border-md);cursor:pointer;transition:all .12s;margin-bottom:8px;background:var(--white)}
+.mc-option:hover{border-color:var(--purple-mid);background:var(--purple-light)}
+.mc-option.selected{border-color:var(--purple);background:var(--purple-light)}
+.mc-option.correct{border-color:var(--teal);background:var(--teal-light)}
+.mc-option.wrong{border-color:var(--coral);background:var(--coral-light)}
+.mc-letter{width:26px;height:26px;border-radius:6px;background:var(--gray-100);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text-muted);transition:all .12s}
+.mc-option.selected .mc-letter{background:var(--purple);color:#fff}
+.mc-option.correct .mc-letter{background:var(--teal);color:#fff}
+.mc-option.wrong .mc-letter{background:var(--coral);color:#fff}
+.mc-text{font-size:13px;color:var(--text);padding-top:4px;line-height:1.45}
+
+/* FEEDBACK */
+.feedback-box{border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.6;margin-top:10px}
+.feedback-correct{background:var(--teal-light);color:var(--teal-dark);border:1px solid var(--teal)}
+.feedback-wrong{background:var(--coral-light);color:var(--coral);border:1px solid var(--coral)}
+
+/* ATTEMPTS */
+.attempts-row{display:flex;align-items:center;gap:6px}
+.attempt-dot{width:9px;height:9px;border-radius:50%;background:var(--gray-200);transition:background .2s}
+.attempt-dot.used{background:var(--coral)}
+.attempt-dot.current{background:var(--purple)}
+.attempt-dot.correct{background:var(--teal)}
+
+/* AI PANEL */
+.ai-panel{border:1px solid var(--purple-mid);border-radius:var(--radius-lg);padding:16px;background:var(--purple-light);display:none}
+.ai-panel.open{display:flex;flex-direction:column;gap:12px}
+.ai-header{display:flex;align-items:center;gap:10px}
+.ai-icon{width:30px;height:30px;background:var(--purple);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0}
+.ai-title{font-size:14px;font-weight:600;color:var(--purple-dark)}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:5px 11px;border-radius:20px;font-size:12px;border:1px solid var(--purple-mid);color:var(--purple-dark);cursor:pointer;background:var(--white);transition:all .12s;font-weight:500}
+.chip:hover,.chip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.ai-result{background:var(--white);border-radius:var(--radius);padding:12px 14px;font-size:13px;color:var(--text);border:var(--border-md);line-height:1.6}
+.ai-result strong{color:var(--purple-dark)}
+
+/* CHOICE BUILDER */
+.choice-row{display:flex;gap:8px;align-items:center;margin-bottom:7px}
+.choice-radio{accent-color:var(--purple);width:15px;height:15px;cursor:pointer;flex-shrink:0}
+.choice-delete{color:var(--text-hint);cursor:pointer;font-size:15px;flex-shrink:0;background:none;border:none;padding:0;display:flex;align-items:center}
+.choice-delete:hover{color:var(--coral)}
+.add-choice{font-size:12px;color:var(--purple);cursor:pointer;background:none;border:none;padding:0;font-family:inherit;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.add-choice:hover{color:var(--purple-dark)}
+
+/* Q TYPE BUTTONS */
+.qtype-row{display:flex;gap:6px;flex-wrap:wrap}
+.qtype-btn{padding:6px 12px;border-radius:6px;border:var(--border-md);font-size:12px;cursor:pointer;background:var(--white);color:var(--text-muted);transition:all .12s;font-weight:500;font-family:inherit}
+.qtype-btn.on{background:var(--purple-light);border-color:var(--purple);color:var(--purple-dark)}
+.qtype-btn:hover:not(.on){background:var(--gray-50)}
+
+/* ANALYTICS */
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.metric-card{background:var(--gray-50);border-radius:var(--radius-lg);padding:16px;border:var(--border-md)}
+.metric-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.metric-value{font-size:26px;font-weight:600;color:var(--text);line-height:1}
+.metric-sub{font-size:11px;color:var(--text-hint);margin-top:5px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bar-label{font-size:11px;color:var(--text-muted);width:110px;flex-shrink:0;text-align:right;line-height:1.3}
+.bar-track{flex:1;height:18px;background:var(--gray-100);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.bar-val{font-size:11px;font-weight:600;color:var(--text-muted);width:34px;flex-shrink:0}
+.eng-table{width:100%;border-collapse:collapse;font-size:13px}
+.eng-table th{background:var(--gray-50);padding:9px 14px;text-align:left;font-weight:600;color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:var(--border-md)}
+.eng-table td{padding:10px 14px;border-bottom:var(--border);color:var(--text)}
+.eng-table tr:last-child td{border-bottom:none}
+.eng-table tr:hover td{background:var(--gray-50)}
+.progress-bar{height:6px;border-radius:3px;background:var(--purple);display:inline-block;vertical-align:middle}
+
+/* VIDEO PLAYER */
+.player-wrap{background:#111827;border-radius:var(--radius-lg) var(--radius-lg) 0 0;aspect-ratio:16/7;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.player-label{position:absolute;top:14px;left:16px;font-size:11px;font-weight:500;color:rgba(255,255,255,.65);background:rgba(0,0,0,.45);padding:3px 10px;border-radius:4px;backdrop-filter:blur(4px)}
+.play-btn{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:26px;backdrop-filter:blur(8px);transition:all .15s}
+.play-btn:hover{background:rgba(255,255,255,.22);transform:scale(1.05)}
+.progress-strip{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(255,255,255,.15)}
+.progress-fill{height:100%;background:var(--purple)}
+.player-section-badge{position:absolute;bottom:16px;left:16px;font-size:11px;font-weight:500;color:rgba(255,255,255,.75);background:rgba(109,99,224,.6);padding:3px 10px;border-radius:4px;backdrop-filter:blur(4px)}
+.q-panel{border:var(--border-md);border-radius:0 0 var(--radius-lg) var(--radius-lg);background:var(--white);padding:22px}
+.q-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.q-prompt{font-size:15px;font-weight:500;color:var(--text);line-height:1.55;margin-bottom:16px}
+
+/* FILL IN BLANK */
+.fib-wrap{font-size:15px;line-height:2.4;color:var(--text)}
+.blank{display:inline-block;border-bottom:2px solid var(--purple);min-width:120px;padding:0 8px;text-align:center;font-size:14px;background:transparent;color:var(--text);font-family:inherit}
+.blank:focus{outline:none;border-bottom-color:var(--purple-dark)}
+
+/* SHORT ANSWER */
+.short-note{font-size:12px;color:var(--text-hint);background:var(--gray-50);border-radius:var(--radius);padding:9px 12px;display:flex;align-items:center;gap:7px;border:var(--border)}
+
+/* FLOWCHART */
+.fc-wrap{width:100%;border-radius:var(--radius-lg);border:var(--border-md);background:var(--gray-50);overflow:hidden}
+.fc-svg-wrap{width:100%;overflow-x:auto;background:var(--gray-50)}
+.fc-svg-main{display:block;width:100%;max-width:660px;margin:0 auto}
+.fc-fo-node{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:8px;font-size:11px;font-weight:500;text-align:center;line-height:1.35;padding:6px 8px;box-sizing:border-box;font-family:'Inter',sans-serif;transition:all .15s;cursor:default}
+.fc-fo-given{background:#fff;border:2px solid #D3D1C7;color:#1a1a18}
+.fc-fo-goal{background:#6D63E0;border:2px solid #6D63E0;color:#fff}
+.fc-fo-oval{background:#EEEDFE;border:2px solid #AFA9EC;color:#3C3489;border-radius:40px}
+.fc-fo-oval-teal{background:#E1F5EE;border:2px solid #1D9E75;color:#085041;border-radius:40px}
+.fc-fo-blank{background:#EEEDFE;border:2px dashed #AFA9EC;color:#6D63E0;cursor:pointer}
+.fc-fo-blank:hover{background:#dddaf8;border-color:#6D63E0;box-shadow:0 0 0 3px rgba(109,99,224,.15)}
+.fc-fo-blank.drag-over{background:#ccc8f4;border-color:#6D63E0;box-shadow:0 0 0 4px rgba(109,99,224,.25)}
+.fc-fo-filled{background:#EEEDFE;border:2px solid #6D63E0;color:#3C3489}
+.fc-fo-correct{background:#E1F5EE!important;border:2px solid #1D9E75!important;color:#085041!important;cursor:default}
+.fc-fo-wrong{background:#FAECE7!important;border:2px solid #D85A30!important;color:#D85A30!important}
+.fc-bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:var(--border-md);background:var(--white)}
+.fc-bank-label{width:100%;font-size:11px;font-weight:600;color:var(--text-hint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.fc-chip{padding:7px 14px;border-radius:20px;border:var(--border-md);background:var(--gray-50);font-size:12px;font-weight:500;color:var(--text);cursor:grab;user-select:none;transition:all .15s;white-space:nowrap}
+.fc-chip:hover{background:var(--purple-light);border-color:var(--purple-mid);color:var(--purple-dark)}
+.fc-chip.dragging{opacity:.4;cursor:grabbing}
+.fc-chip.used{opacity:.28;pointer-events:none;background:var(--gray-100)}
+.fc-legend{display:flex;gap:14px;padding:10px 16px;border-bottom:var(--border);flex-wrap:wrap}
+.fc-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)}
+.fc-tab-row{display:flex;gap:0;border-bottom:var(--border-md);background:var(--white)}
+.fc-tab{padding:10px 16px;font-size:12px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text-muted);background:none;border-top:none;border-left:none;border-right:none;transition:all .12s;font-family:inherit}
+.fc-tab.on{color:var(--purple);border-bottom-color:var(--purple)}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--gray-100);margin:18px 0}
+
+/* SECTION HEADER */
+.page-title{font-size:20px;font-weight:600;color:var(--text);margin-bottom:4px;letter-spacing:-.02em}
+.page-sub{font-size:14px;color:var(--text-muted)}
+
+/* CAT COLORS */
+.cat-getting-started .vi-cat{background:#E6F1FB;color:#0C447C}
+.cat-functions .vi-cat{background:var(--teal-light);color:var(--teal-dark)}
+.cat-control-flow .vi-cat{background:var(--amber-light);color:var(--amber)}
+.cat-memory .vi-cat{background:var(--coral-light);color:var(--coral)}
+.cat-practices .vi-cat{background:var(--purple-light);color:var(--purple-dark)}
+.cat-context .vi-cat{background:var(--gray-100);color:var(--gray-500)}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:40px;color:var(--text-muted)}
+.empty i{font-size:36px;margin-bottom:12px;display:block;color:var(--gray-200)}
+
+/* SCROLL */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray-200);border-radius:3px}
+
+@media(max-width:768px){
+  .two-col{grid-template-columns:1fr}
+  .metric-grid{grid-template-columns:1fr 1fr}
+  .three-col,.two-even{grid-template-columns:1fr}
+  .sidebar-card{position:static}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topbar">
+  <a class="logo" href="#">
+    <span>OCCTIVE</span>
+    <span class="logo-badge">IQT</span>
+  </a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('instructor')">
+      <i class="ti ti-chalkboard"></i> Instructor toolkit
+    </button>
+    <button class="nav-tab" onclick="showPage('student')">
+      <i class="ti ti-user-graduate"></i> Student view
+    </button>
+    <button class="nav-tab" onclick="showPage('analytics')">
+      <i class="ti ti-chart-dots-3"></i> Analytics
+    </button>
+  </div>
+  <div class="topbar-right">
+    <span style="font-size:12px;color:var(--text-muted)">Demo:</span>
+    <span class="role-badge active" onclick="showPage('instructor')">Instructor</span>
+    <span class="role-badge" onclick="showPage('student')">Student</span>
+  </div>
+</nav>
+
+<!-- ==================== INSTRUCTOR PAGE ==================== -->
+<div class="page active" id="page-instructor">
+  <div class="container">
+    <div style="margin-bottom:22px">
+      <h1 class="page-title">Question toolkit</h1>
+      <p class="page-sub">Create and place checkpoint questions in your OCCTIVE videos.</p>
+    </div>
+    <div class="two-col">
+
+      <!-- SIDEBAR: video library -->
+      <div class="sidebar-card">
+        <div class="section-label"><i class="ti ti-video" style="font-size:13px"></i> Video library</div>
+
+        <div class="section-label" style="margin-top:14px;font-size:10px">Setting context</div>
+        <div class="video-item cat-context" onclick="selectVideo(this,'What\'s the Importance of Computing?','16:52','0','context')" data-qs="0">
+          <div class="vi-title">What's the Importance of Computing?</div>
+          <div class="vi-meta"><span class="vi-cat">Context</span><i class="ti ti-clock" style="font-size:11px"></i>16:52 &middot; <span style="color:var(--text-hint)">0 questions</span></div>
+        </div>
+        <div class="video-item cat-context" onclick="selectVideo(this,'Benefits of Understanding Foundational Computing Concepts','7:02','0','context')" data-qs="0">
+          <div class="vi-title">Benefits of Foundational Computing Concepts</div>
+          <div class="vi-meta"><span class="vi-cat">Context</span><i class="ti ti-clock" style="font-size:11px"></i>7:02 &middot; <span style="color:var(--text-hint)">0 questions</span></div>
+        </div>
+
+        <div class="section-label" style="margin-top:14px;font-size:10px">Getting started</div>
+        <div class="video-item cat-getting-started active" onclick="selectVideo(this,'Assignments & Naming – Video 1','7:25','2','getting-started')" data-qs="2">
+          <div class="vi-title">Assignments & Naming – Video 1</div>
+          <div class="vi-meta"><span class="vi-cat">Getting started</span><i class="ti ti-clock" style="font-size:11px"></i>7:25 &middot; <span class="badge-purple" style="font-size:10px;padding:1px 5px;border-radius:3px;background:var(--purple-light);color:var(--purple-dark)">2 questions</span></div>
+        </div>
+        <div class="video-item cat-getting-started" onclick="selectVideo(this,'Assignments & Naming – Python Examples','8:40','1','getting-started')" data-qs="1">
+          <div class="vi-title">Assignments & Naming – Python Examples</div>
+          <div class="vi-meta"><span class="vi-cat">Getting started</span><i class="ti ti-clock" style="font-size:11px"></i>8:40 &middot; <span class="badge-teal" style="font-size:10px;padding:1px 5px;border-radius:3px;background:var(--teal-light);color:var(--teal-dark)">1 question</span></div>
+        </div>
+        <div class="video-item cat-getting-started" onclick="selectVideo(this,'Basic Control Flow','8:08','1','getting-started')" data-qs="1">
+          <div class="vi-title">Basic Control Flow</div>
+          <div class="vi-meta"><span class="vi-cat">Getting started</span><i class="ti ti-clock" style="font-size:11px"></i>8:08 &middot; <span class="badge-teal" style="font-size:10px;padding:1px 5px;border-radius:3px;background:var(--teal-light);color:var(--teal-dark)">1 question</span></div>
+        </div>
+
+        <div class="section-label" style="margin-top:14px;font-size:10px">Functions</div>
+        <div class="video-item cat-functions" onclick="selectVideo(this,'Introduction to Functions','2:22','1','functions')" data-qs="1">
+          <div class="vi-title">Introduction to Functions</div>
+          <div class="vi-meta"><span class="vi-cat">Functions</span><i class="ti ti-clock" style="font-size:11px"></i>2:22 &middot; <span class="badge-teal" style="font-size:10px;padding:1px 5px;border-radius:3px;background:var(--teal-light);color:var(--teal-dark)">1 question</span></div>
+        </div>
+        <div class="video-item cat-functions" onclick="selectVideo(this,'Calling Built-in Functions','4:53','0','functions')" data-qs="0">
+          <div class="vi-title">Calling Built-in Functions</div>
+          <div class="vi-meta"><span class="vi-cat">Functions</span><i class="ti ti-clock" style="font-size:11px"></i>4:53 &middot; <span style="color:var(--text-hint)">0 questions</span></div>
+        </div>
+        <div class="video-item cat-functions" onclick="selectVideo(this,'Defining Your Own Functions – Python','16:29','3','functions')" data-qs="3">
+          <div class="vi-title">Defining Your Own Functions – Python</div>
+          <div class="vi-meta"><span class="vi-cat">Functions</span><i class="ti ti-clock" style="font-size:11px"></i>16:29 &middot; <span class="badge-purple" style="font-size:10px;padding:1px 5px;border-radius:3px;background:var(--purple-light);color:var(--purple-dark)">3 questions</span></div>
+        </div>
+
+        <div class="section-label" style="margin-top:14px;font-size:10px">Memory management</div>
+        <div class="video-item cat-memory" onclick="selectVideo(this,'Memory Models for Sequences','9:02','2','memory')" data-qs="2">
+          <div class="vi-title">Memory Models for Sequences</div>
+          <div class="vi-meta"><span class="vi-cat">Memory</span><i class="ti ti-clock" style="font-size:11px"></i>9:02 &middot; <span class="badge-purple" style="font-size:10px;padding:1px 5px;border-radius:3px;background:var(--purple-light);color:var(--purple-dark)">2 questions</span></div>
+        </div>
+        <div class="video-item cat-memory" onclick="selectVideo(this,'Memory Models for Dataframes','9:12','0','memory')" data-qs="0">
+          <div class="vi-title">Memory Models for Dataframes</div>
+          <div class="vi-meta"><span class="vi-cat">Memory</span><i class="ti ti-clock" style="font-size:11px"></i>9:12 &middot; <span style="color:var(--text-hint)">0 questions</span></div>
+        </div>
+        <div class="video-item cat-memory" onclick="selectVideo(this,'Working With Dataframes','14:01','0','memory')" data-qs="0">
+          <div class="vi-title">Working With Dataframes</div>
+          <div class="vi-meta"><span class="vi-cat">Memory</span><i class="ti ti-clock" style="font-size:11px"></i>14:01 &middot; <span style="color:var(--text-hint)">0 questions</span></div>
+        </div>
+
+        <div class="section-label" style="margin-top:14px;font-size:10px">Good practices</div>
+        <div class="video-item cat-practices" onclick="selectVideo(this,'Reading Documentation','6:21','0','practices')" data-qs="0">
+          <div class="vi-title">Reading Documentation</div>
+          <div class="vi-meta"><span class="vi-cat">Practices</span><i class="ti ti-clock" style="font-size:11px"></i>6:21 &middot; <span style="color:var(--text-hint)">0 questions</span></div>
+        </div>
+
+        <div style="margin-top:16px">
+          <button class="btn btn-sm" style="width:100%;justify-content:center"><i class="ti ti-plus"></i> Add video</button>
+        </div>
+      </div>
+
+      <!-- MAIN: question editor -->
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header">
+            <div>
+              <div style="font-size:16px;font-weight:600;color:var(--text)" id="inst-video-title">Assignments & Naming – Video 1</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Place checkpoint questions along the timeline below</div>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="toggleAI()">
+              <i class="ti ti-sparkles"></i> AI suggest
+            </button>
+          </div>
+
+          <!-- AI PANEL -->
+          <div class="ai-panel" id="ai-panel">
+            <div class="ai-header">
+              <div class="ai-icon"><i class="ti ti-sparkles"></i></div>
+              <div class="ai-title">AI question recommender</div>
+              <button class="btn-icon btn-ghost" onclick="toggleAI()" style="margin-left:auto"><i class="ti ti-x"></i></button>
+            </div>
+            <div>
+              <div class="input-label">Target cognitive domain (Bloom's Taxonomy)</div>
+              <div class="chip-row" id="bloom-chips">
+                <span class="chip on" onclick="selectBloom(this)">Remember</span>
+                <span class="chip" onclick="selectBloom(this)">Understand</span>
+                <span class="chip" onclick="selectBloom(this)">Apply</span>
+                <span class="chip" onclick="selectBloom(this)">Analyze</span>
+                <span class="chip" onclick="selectBloom(this)">Evaluate</span>
+                <span class="chip" onclick="selectBloom(this)">Create</span>
+              </div>
+            </div>
+            <div class="ai-result" id="ai-result">
+              <strong>Suggested for section 1 (0:00–3:42)</strong><br>
+              Format: Multiple choice &nbsp;·&nbsp; Cognitive level: Remember<br><br>
+              "What does the <code>=</code> symbol mean in a programming assignment statement?"<br><br>
+              <em style="color:var(--text-muted)">Placement: After the first section (~3:42) when the concept of variable assignment has just been introduced.</em>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary btn-sm" onclick="useAISuggestion()">Use this suggestion</button>
+              <button class="btn btn-sm" onclick="regenerate()"><i class="ti ti-refresh"></i> Regenerate</button>
+            </div>
+          </div>
+
+          <!-- TIMELINE -->
+          <div class="timeline-wrap">
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px"><i class="ti ti-timeline" style="font-size:13px;vertical-align:-2px"></i> Video timeline — click a marker to edit its question</div>
+            <div class="timeline-bar">
+              <div class="timeline-fill" style="width:50%" id="tl-fill"></div>
+              <div class="t-marker t-marker-purple" style="left:50%" id="tm1" onclick="editMarker(0)" title="Q1 at 3:42">1</div>
+              <div class="t-marker t-marker-teal" style="left:100%" id="tm2" onclick="editMarker(1)" title="Q2 at end">2</div>
+            </div>
+            <div class="timeline-ruler">
+              <span>0:00</span>
+              <span>3:42</span>
+              <span>7:25</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUESTION EDITOR CARD -->
+        <div class="card" id="q-editor">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--text)" id="q-editor-label">Checkpoint 1 · at 3:42</div>
+              <div style="font-size:12px;color:var(--text-muted)">Section: Introduction to assignments</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-icon" title="Delete question"><i class="ti ti-trash"></i></button>
+              <button class="btn-icon" title="Preview as student" onclick="showPage('student')"><i class="ti ti-eye"></i></button>
+            </div>
+          </div>
+
+          <div class="divider" style="margin:0 0 16px"></div>
+
+          <div style="margin-bottom:14px">
+            <label class="input-label">Question format</label>
+            <div class="qtype-row">
+              <button class="qtype-btn on" onclick="setQType(this,'mc')"><i class="ti ti-list-check" style="font-size:13px"></i> Multiple choice</button>
+              <button class="qtype-btn" onclick="setQType(this,'fib')"><i class="ti ti-text-size" style="font-size:13px"></i> Fill in the blank</button>
+              <button class="qtype-btn" onclick="setQType(this,'discuss')"><i class="ti ti-messages" style="font-size:13px"></i> Discussion</button>
+              <button class="qtype-btn" onclick="setQType(this,'reflect')"><i class="ti ti-brain" style="font-size:13px"></i> Reflection</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px">
+            <label class="input-label">Question text</label>
+            <textarea class="input" id="q-text">What does the = symbol mean in a programming assignment statement?</textarea>
+          </div>
+
+          <div id="mc-section" style="margin-bottom:14px">
+            <label class="input-label">Answer choices <span style="font-weight:400;font-size:11px">(select the correct one)</span></label>
+            <div id="choices-wrap">
+              <div class="choice-row"><input type="radio" name="correct" class="choice-radio" checked><input class="input" style="flex:1" value="It stores a value into a named variable"><button class="choice-delete"><i class="ti ti-x"></i></button></div>
+              <div class="choice-row"><input type="radio" name="correct" class="choice-radio"><input class="input" style="flex:1" value="It tests whether two values are equal"><button class="choice-delete"><i class="ti ti-x"></i></button></div>
+              <div class="choice-row"><input type="radio" name="correct" class="choice-radio"><input class="input" style="flex:1" value="It defines a new function"><button class="choice-delete"><i class="ti ti-x"></i></button></div>
+              <div class="choice-row"><input type="radio" name="correct" class="choice-radio"><input class="input" style="flex:1" value="It compares two variables"><button class="choice-delete"><i class="ti ti-x"></i></button></div>
+            </div>
+            <button class="add-choice" onclick="addChoice()"><i class="ti ti-plus" style="font-size:13px"></i> Add option</button>
+          </div>
+
+          <div id="fib-section" style="display:none;margin-bottom:14px">
+            <label class="input-label" style="margin-bottom:8px">Fill-in format</label>
+            <div style="display:flex;gap:8px;margin-bottom:14px">
+              <button class="qtype-btn on" id="fib-mode-text" onclick="setFibMode('text')"><i class="ti ti-text-size" style="font-size:13px"></i> Text sentence</button>
+              <button class="qtype-btn" id="fib-mode-flow" onclick="setFibMode('flow')"><i class="ti ti-sitemap" style="font-size:13px"></i> Flowchart</button>
+            </div>
+            <div id="fib-text-editor">
+              <label class="input-label">Sentence with blanks (use ___ for each blank)</label>
+              <textarea class="input" style="min-height:60px">In Python, the statement x ___ 5 means we are ___ the value 5 to the variable named x.</textarea>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:6px">Answers: <input class="input" style="display:inline;width:auto" value="=, assigning"></div>
+            </div>
+            <div id="fib-flow-editor" style="display:none">
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:7px;background:var(--purple-light);border:1px solid var(--purple-mid);border-radius:var(--radius);padding:9px 12px"><i class="ti ti-info-circle" style="color:var(--purple)"></i> The flowchart below shows OCCTIVE video dependencies. Students drag labels into the blank nodes to complete it. Dashed nodes are blanks; solid nodes are given.</div>
+              <div style="background:var(--gray-50);border:var(--border-md);border-radius:var(--radius);padding:12px;font-size:12px;color:var(--text-muted)">
+                <strong style="color:var(--text)">Flowchart template: Basic Control Flow dependency chain</strong><br>
+                Blank nodes: <span class="badge badge-purple" style="font-size:10px">Assignment & Naming</span> <span class="badge badge-amber" style="font-size:10px">Conditional Selection</span> <span class="badge badge-teal" style="font-size:10px">Defining Functions</span><br>
+                <span style="display:block;margin-top:6px">Students will see a live drag-and-drop flowchart in the student view.</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="discuss-section" style="display:none;margin-bottom:14px">
+            <div class="short-note"><i class="ti ti-info-circle"></i> Discussion prompts don't have a right/wrong answer. Students submit a short response and can see each other's answers.</div>
+          </div>
+
+          <div id="reflect-section" style="display:none;margin-bottom:14px">
+            <div class="short-note"><i class="ti ti-lock"></i> Reflection prompts are private — only the student sees their own response. No attempts or grading.</div>
+          </div>
+
+          <div id="explanation-section" style="margin-bottom:16px">
+            <label class="input-label">Explanation <span style="font-weight:400;font-size:11px;color:var(--text-hint)">(shown after first incorrect attempt)</span></label>
+            <textarea class="input">In programming, = is the assignment operator. It takes the value on the right side and stores it into the variable named on the left. This is different from math where = means equality — use == in Python to compare two values.</textarea>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px">
+            <button class="btn btn-sm">Discard</button>
+            <button class="btn btn-primary btn-sm"><i class="ti ti-check"></i> Save question</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== STUDENT PAGE ==================== -->
+<div class="page" id="page-student">
+  <div class="container" style="max-width:680px">
+    <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <h1 class="page-title">Assignments & Naming – Video 1</h1>
+        <p class="page-sub">Getting started · 7:25</p>
+      </div>
+      <div style="display:flex;gap:6px">
+        <span class="badge badge-purple"><i class="ti ti-circle-check"></i> 2 checkpoints</span>
+      </div>
+    </div>
+
+    <!-- VIDEO PLAYER -->
+    <div class="player-wrap">
+      <div class="player-label">Assignments & Naming – Video 1 &nbsp;·&nbsp; 3:42 / 7:25</div>
+      <div class="play-btn" onclick="this.innerHTML='<i class=\'ti ti-player-pause\'></i>'"><i class="ti ti-player-play"></i></div>
+      <div class="progress-strip"><div class="progress-fill" style="width:50%"></div></div>
+      <div class="player-section-badge"><i class="ti ti-player-pause" style="font-size:11px"></i> Paused — answer the question below</div>
+    </div>
+
+    <!-- Q PANEL -->
+    <div class="q-panel">
+      <div class="q-top">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="badge badge-purple">Checkpoint 1 of 2</span>
+          <span style="font-size:12px;color:var(--text-muted)">Section: Introduction to assignments</span>
+        </div>
+        <div class="attempts-row" id="stu-attempts">
+          <span style="font-size:11px;color:var(--text-muted)">Attempts:</span>
+          <div class="attempt-dot current" id="dot-1"></div>
+          <div class="attempt-dot" id="dot-2"></div>
+          <div class="attempt-dot" id="dot-3"></div>
+        </div>
+      </div>
+
+      <!-- MC QUESTION -->
+      <div id="stu-mc">
+        <div class="q-prompt" id="stu-q-prompt">What does the = symbol mean in a programming assignment statement?</div>
+
+        <div class="mc-option" id="stu-opt-a" onclick="stuSelect('a')">
+          <div class="mc-letter" id="stu-ltr-a">A</div>
+          <div class="mc-text">It stores a value into a named variable</div>
+        </div>
+        <div class="mc-option" id="stu-opt-b" onclick="stuSelect('b')">
+          <div class="mc-letter" id="stu-ltr-b">B</div>
+          <div class="mc-text">It tests whether two values are equal</div>
+        </div>
+        <div class="mc-option" id="stu-opt-c" onclick="stuSelect('c')">
+          <div class="mc-letter" id="stu-ltr-c">C</div>
+          <div class="mc-text">It defines a new function</div>
+        </div>
+        <div class="mc-option" id="stu-opt-d" onclick="stuSelect('d')">
+          <div class="mc-letter" id="stu-ltr-d">D</div>
+          <div class="mc-text">It compares two variables</div>
+        </div>
+
+        <div id="stu-feedback" style="display:none"></div>
+
+        <div style="display:flex;gap:10px;margin-top:16px;align-items:center">
+          <button class="btn btn-primary" id="stu-submit-btn" onclick="stuSubmit()">Submit answer</button>
+          <button class="btn" id="stu-continue-btn" style="display:none" onclick="stuContinue()">Continue video <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- FIB / FLOWCHART QUESTION (hidden by default, shown after continue) -->
+      <div id="stu-fib" style="display:none">
+        <div class="q-prompt">Checkpoint 2 — Complete the flowchart below.</div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.55">OCCTIVE videos build on each other. Drag the labels from the bank at the bottom into the correct blank nodes (dashed outlines) to show what must be learned <em>before</em> <strong>Basic Control Flow</strong>.</p>
+
+        <!-- TAB ROW -->
+        <div class="fc-tab-row" style="border-radius:var(--radius) var(--radius) 0 0;overflow:hidden">
+          <button class="fc-tab on" id="fc-tab-flow" onclick="switchFCTab('flow')"><i class="ti ti-sitemap" style="font-size:13px;vertical-align:-2px"></i> Dependency flowchart</button>
+          <button class="fc-tab" id="fc-tab-text" onclick="switchFCTab('text')"><i class="ti ti-text-size" style="font-size:13px;vertical-align:-2px"></i> Fill-in-the-blank</button>
+        </div>
+
+        <!-- FLOWCHART TAB -->
+        <div id="fc-flow-tab">
+          <div class="fc-wrap" style="border-radius:0 0 var(--radius-lg) var(--radius-lg)">
+            <!-- Legend -->
+            <div class="fc-legend">
+              <div class="fc-legend-item"><div style="width:26px;height:14px;border-radius:3px;border:2px solid #D3D1C7;background:#fff"></div> Given</div>
+              <div class="fc-legend-item"><div style="width:26px;height:14px;border-radius:3px;border:2px dashed #AFA9EC;background:#EEEDFE"></div> Blank — drag here</div>
+              <div class="fc-legend-item"><div style="width:26px;height:14px;border-radius:3px;background:#6D63E0"></div> Goal video</div>
+              <div class="fc-legend-item"><div style="width:26px;height:14px;border-radius:3px;border:2px solid #1D9E75;background:#E1F5EE"></div> Correct</div>
+              <div class="fc-legend-item"><div style="width:26px;height:14px;border-radius:3px;border:2px solid #D85A30;background:#FAECE7"></div> Incorrect</div>
+            </div>
+
+            <!-- Pure SVG flowchart with foreignObject drop targets -->
+            <div class="fc-svg-wrap" id="fc-svg-wrap">
+              <svg id="fc-svg-main" class="fc-svg-main" viewBox="0 0 660 600" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                    <polygon points="0 0, 9 3.5, 0 7" fill="#AFA9EC"/>
+                  </marker>
+                  <marker id="arrowhead-teal" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                    <polygon points="0 0, 9 3.5, 0 7" fill="#1D9E75"/>
+                  </marker>
+                </defs>
+
+                <!-- ── COLUMN LAYOUT (3 lanes, rows top-to-bottom) ──
+                     Lane L: x=50  centre=160   (left column)
+                     Lane C: x=230 centre=330   (centre column)
+                     Lane R: x=410 centre=500   (right column)
+                     Node W=190, H=52
+                     Rows: y=20,110,200,290,380,470  gap=90
+                -->
+
+                <!-- ROW 0 — centre: Start oval -->
+                <rect x="220" y="20" width="220" height="44" rx="22" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="2"/>
+                <text x="330" y="46" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter,sans-serif" fill="#3C3489">Start learning OCCTIVE</text>
+
+                <!-- Arrows from Start → Row1 nodes -->
+                <line x1="250" y1="64" x2="155" y2="110" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <line x1="330" y1="64" x2="330" y2="110" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <line x1="410" y1="64" x2="505" y2="110" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+                <!-- ROW 1 — left: BLANK B1 | centre: Benefits | right: BLANK B2 -->
+                <!-- B1 blank (left lane) -->
+                <foreignObject x="60" y="110" width="190" height="52" id="fo-b1">
+                  <div xmlns="http://www.w3.org/1999/xhtml" class="fc-fo-node fc-fo-blank" id="fob1"
+                       ondragover="fcDragOver(event,this)" ondragleave="fcDragLeave(event,this)" ondrop="fcDrop(event,this,'b1')"
+                       data-slot="b1" data-answer="Assignments & Naming">
+                    <span id="fob1-text">＋ Drop here</span>
+                  </div>
+                </foreignObject>
+
+                <!-- Benefits of Foundational Concepts (centre) -->
+                <rect x="235" y="110" width="190" height="52" rx="8" fill="#fff" stroke="#D3D1C7" stroke-width="2"/>
+                <text x="330" y="130" text-anchor="middle" font-size="11" font-weight="500" font-family="Inter,sans-serif" fill="#1a1a18">Benefits of Foundational</text>
+                <text x="330" y="146" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" fill="#1a1a18">Concepts</text>
+
+                <!-- B2 blank (right lane) -->
+                <foreignObject x="410" y="110" width="190" height="52" id="fo-b2">
+                  <div xmlns="http://www.w3.org/1999/xhtml" class="fc-fo-node fc-fo-blank" id="fob2"
+                       ondragover="fcDragOver(event,this)" ondragleave="fcDragLeave(event,this)" ondrop="fcDrop(event,this,'b2')"
+                       data-slot="b2" data-answer="Calling Built-in Functions">
+                    <span id="fob2-text">＋ Drop here</span>
+                  </div>
+                </foreignObject>
+
+                <!-- Arrows Row1 → Row2 -->
+                <!-- B1 → Basic Types (left→left) -->
+                <line x1="155" y1="162" x2="155" y2="200" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <!-- Benefits → Basic Control Flow (centre→centre) -->
+                <line x1="330" y1="162" x2="330" y2="290" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <!-- B2 → Intro Functions (right→right) -->
+                <line x1="505" y1="162" x2="505" y2="200" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+                <!-- ROW 2 — left: Basic Types | right: Intro to Functions -->
+                <rect x="60" y="200" width="190" height="52" rx="8" fill="#fff" stroke="#D3D1C7" stroke-width="2"/>
+                <text x="155" y="220" text-anchor="middle" font-size="11" font-weight="500" font-family="Inter,sans-serif" fill="#1a1a18">Basic Types &amp; Operations</text>
+                <text x="155" y="236" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" fill="#6b6b67">(Python)</text>
+
+                <rect x="410" y="200" width="190" height="52" rx="8" fill="#fff" stroke="#D3D1C7" stroke-width="2"/>
+                <text x="505" y="228" text-anchor="middle" font-size="11" font-weight="500" font-family="Inter,sans-serif" fill="#1a1a18">Introduction to Functions</text>
+
+                <!-- Arrows Row2 → Row3 -->
+                <!-- Basic Types → Basic Control Flow -->
+                <line x1="155" y1="252" x2="275" y2="290" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <!-- Intro Functions → Basic Control Flow -->
+                <line x1="505" y1="252" x2="385" y2="290" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+                <!-- ROW 3 — centre: GOAL Basic Control Flow -->
+                <rect x="235" y="290" width="190" height="52" rx="8" fill="#6D63E0" stroke="#6D63E0" stroke-width="2"/>
+                <text x="330" y="310" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter,sans-serif" fill="#fff">Basic Control Flow</text>
+                <text x="330" y="328" text-anchor="middle" font-size="10" font-family="Inter,sans-serif" fill="rgba(255,255,255,.8)">← goal video</text>
+
+                <!-- Arrows Row3 → Row4 -->
+                <!-- Basic CF → B3 (left) -->
+                <line x1="280" y1="342" x2="155" y2="380" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <!-- Basic CF → Defining Functions (right) -->
+                <line x1="380" y1="342" x2="505" y2="380" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+                <!-- ROW 4 — left: BLANK B3 | right: Defining Your Own Functions -->
+                <foreignObject x="60" y="380" width="190" height="52" id="fo-b3">
+                  <div xmlns="http://www.w3.org/1999/xhtml" class="fc-fo-node fc-fo-blank" id="fob3"
+                       ondragover="fcDragOver(event,this)" ondragleave="fcDragLeave(event,this)" ondrop="fcDrop(event,this,'b3')"
+                       data-slot="b3" data-answer="Conditional Row Selection">
+                    <span id="fob3-text">＋ Drop here</span>
+                  </div>
+                </foreignObject>
+
+                <rect x="410" y="380" width="190" height="52" rx="8" fill="#fff" stroke="#D3D1C7" stroke-width="2"/>
+                <text x="505" y="400" text-anchor="middle" font-size="11" font-weight="500" font-family="Inter,sans-serif" fill="#1a1a18">Defining Your Own</text>
+                <text x="505" y="416" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" fill="#1a1a18">Functions (Python)</text>
+
+                <!-- Arrows Row4 → End -->
+                <line x1="155" y1="432" x2="275" y2="470" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <line x1="505" y1="432" x2="385" y2="470" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+                <!-- ROW 5 — centre: End oval -->
+                <rect x="200" y="470" width="260" height="44" rx="22" fill="#E1F5EE" stroke="#1D9E75" stroke-width="2"/>
+                <text x="330" y="496" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter,sans-serif" fill="#085041">Ready for advanced topics</text>
+              </svg>
+            </div>
+
+            <!-- Word bank -->
+            <div class="fc-bank">
+              <div class="fc-bank-label"><i class="ti ti-cards" style="font-size:12px;vertical-align:-1px"></i> Label bank — drag a label into a blank node</div>
+              <div class="fc-chip" id="chip-1" draggable="true" data-label="Assignments & Naming" ondragstart="fcDragStart(event,this)">Assignments & Naming</div>
+              <div class="fc-chip" id="chip-2" draggable="true" data-label="Calling Built-in Functions" ondragstart="fcDragStart(event,this)">Calling Built-in Functions</div>
+              <div class="fc-chip" id="chip-3" draggable="true" data-label="Memory Models for Sequences" ondragstart="fcDragStart(event,this)">Memory Models for Sequences</div>
+              <div class="fc-chip" id="chip-4" draggable="true" data-label="Conditional Row Selection" ondragstart="fcDragStart(event,this)">Conditional Row Selection</div>
+              <div class="fc-chip" id="chip-5" draggable="true" data-label="Reading Documentation" ondragstart="fcDragStart(event,this)">Reading Documentation</div>
+            </div>
+
+            <!-- Attempts + submit -->
+            <div style="padding:12px 16px;border-top:var(--border);background:var(--white);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <div class="attempts-row" id="fc-attempts">
+                <span style="font-size:11px;color:var(--text-muted)">Attempts:</span>
+                <div class="attempt-dot current" id="fc-dot-1"></div>
+                <div class="attempt-dot" id="fc-dot-2"></div>
+                <div class="attempt-dot" id="fc-dot-3"></div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="fc-submit-btn" onclick="fcSubmit()"><i class="ti ti-check"></i> Check flowchart</button>
+              <button class="btn btn-sm" id="fc-reset-btn" onclick="fcReset()"><i class="ti ti-refresh"></i> Reset</button>
+              <button class="btn btn-sm" id="fc-continue-btn" style="display:none" onclick="fcContinue()">Done — finish video <i class="ti ti-arrow-right"></i></button>
+            </div>
+
+            <div id="fc-feedback" style="display:none;padding:0 16px 16px"></div>
+          </div>
+        </div>
+
+        <!-- FILL-IN-THE-BLANK TAB (text version, same checkpoint) -->
+        <div id="fc-text-tab" style="display:none">
+          <div style="border:var(--border-md);border-radius:0 0 var(--radius-lg) var(--radius-lg);background:var(--white);padding:20px">
+            <div class="q-prompt" style="margin-bottom:14px">Complete the dependency sentence below.</div>
+            <div class="fib-wrap">
+              Before watching <strong>Basic Control Flow</strong>, a student should first complete
+              <input class="blank" id="blank1" placeholder="___________" size="16"> and understand
+              <input class="blank" id="blank2" placeholder="___________" size="14">. After that,
+              <input class="blank" id="blank3" placeholder="___________" size="18"> becomes available.
+            </div>
+            <div style="display:flex;gap:10px;margin-top:18px;align-items:center">
+              <button class="btn btn-primary btn-sm" onclick="checkFib()"><i class="ti ti-check"></i> Submit</button>
+              <button class="btn btn-sm" onclick="switchFCTab('flow')"><i class="ti ti-sitemap"></i> Try the flowchart instead</button>
+            </div>
+            <div id="fib-feedback" style="display:none;margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ANALYTICS PAGE ==================== -->
+<div class="page" id="page-analytics">
+  <div class="container">
+    <div style="margin-bottom:22px;display:flex;align-items:flex-end;justify-content:space-between">
+      <div>
+        <h1 class="page-title">Analytics dashboard</h1>
+        <p class="page-sub">OCCTIVE Interactive Question Toolkit · Spring 2025</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select class="input" style="width:auto;font-size:13px">
+          <option>All videos</option>
+          <option selected>Assignments & Naming – Video 1</option>
+          <option>Basic Control Flow</option>
+          <option>Introduction to Functions</option>
+          <option>Memory Models for Sequences</option>
+        </select>
+        <button class="btn btn-sm"><i class="ti ti-download"></i> Export</button>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label"><i class="ti ti-users"></i> Students</div>
+        <div class="metric-value">142</div>
+        <div class="metric-sub">Enrolled this term</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><i class="ti ti-target"></i> Avg. accuracy</div>
+        <div class="metric-value">71%</div>
+        <div class="metric-sub">↑ 6% vs last month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><i class="ti ti-clock"></i> Avg. time / question</div>
+        <div class="metric-value">44s</div>
+        <div class="metric-sub">Across all checkpoints</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><i class="ti ti-repeat"></i> 1st-attempt correct</div>
+        <div class="metric-value">58%</div>
+        <div class="metric-sub">54% last term</div>
+      </div>
+    </div>
+
+    <div class="two-even" style="margin-bottom:20px">
+      <div class="card">
+        <div class="card-header">
+          <div style="font-size:14px;font-weight:600">Accuracy by question</div>
+          <span class="badge badge-gray">Assignments & Naming – V1</span>
+        </div>
+        <div>
+          <div class="bar-row"><div class="bar-label">Q1 · Assignments</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--teal)"></div></div><div class="bar-val">78%</div></div>
+          <div class="bar-row"><div class="bar-label">Q2 · Fill-in</div><div class="bar-track"><div class="bar-fill" style="width:63%;background:var(--amber)"></div></div><div class="bar-val">63%</div></div>
+          <div class="bar-row"><div class="bar-label">Q3 · Control flow</div><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--coral)"></div></div><div class="bar-val">52%</div></div>
+          <div class="bar-row"><div class="bar-label">Q4 · Functions</div><div class="bar-track"><div class="bar-fill" style="width:86%;background:var(--teal)"></div></div><div class="bar-val">86%</div></div>
+          <div class="bar-row"><div class="bar-label">Q5 · Memory</div><div class="bar-track"><div class="bar-fill" style="width:44%;background:var(--coral)"></div></div><div class="bar-val">44%</div></div>
+          <div class="bar-row"><div class="bar-label">Q6 · Dataframes</div><div class="bar-track"><div class="bar-fill" style="width:69%;background:var(--amber)"></div></div><div class="bar-val">69%</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div style="font-size:14px;font-weight:600">Cognitive domain coverage</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="42" fill="none" stroke="#E0DED6" stroke-width="20"/>
+            <circle cx="55" cy="55" r="42" fill="none" stroke="#6D63E0" stroke-width="20" stroke-dasharray="79 185" stroke-dashoffset="28" transform="rotate(-90 55 55)"/>
+            <circle cx="55" cy="55" r="42" fill="none" stroke="#1D9E75" stroke-width="20" stroke-dasharray="53 185" stroke-dashoffset="-51" transform="rotate(-90 55 55)"/>
+            <circle cx="55" cy="55" r="42" fill="none" stroke="#BA7517" stroke-width="20" stroke-dasharray="31 185" stroke-dashoffset="-104" transform="rotate(-90 55 55)"/>
+            <circle cx="55" cy="55" r="42" fill="none" stroke="#D85A30" stroke-width="20" stroke-dasharray="22 185" stroke-dashoffset="-135" transform="rotate(-90 55 55)"/>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px"><div style="width:10px;height:10px;border-radius:50%;background:#6D63E0;flex-shrink:0"></div><span>Remember (43%)</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px"><div style="width:10px;height:10px;border-radius:50%;background:#1D9E75;flex-shrink:0"></div><span>Understand (29%)</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px"><div style="width:10px;height:10px;border-radius:50%;background:#BA7517;flex-shrink:0"></div><span>Apply (17%)</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px"><div style="width:10px;height:10px;border-radius:50%;background:#D85A30;flex-shrink:0"></div><span>Analyze (11%)</span></div>
+          </div>
+        </div>
+        <div style="margin-top:18px;padding-top:14px;border-top:var(--border)">
+          <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px">Avg. attempts per question format</div>
+          <div class="bar-row"><div class="bar-label">Multiple choice</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--purple)"></div></div><div class="bar-val">1.5</div></div>
+          <div class="bar-row"><div class="bar-label">Fill in blank</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--amber)"></div></div><div class="bar-val">2.1</div></div>
+          <div class="bar-row"><div class="bar-label">Discussion</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--gray-200)"></div></div><div class="bar-val">N/A</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div style="font-size:14px;font-weight:600">Student engagement</div>
+        <div style="font-size:12px;color:var(--text-muted)">Assignments & Naming – Video 1 · 142 students</div>
+      </div>
+      <table class="eng-table">
+        <thead>
+          <tr><th>Student</th><th>Time on video</th><th>Avg. attempts</th><th>Accuracy</th><th>Completed</th><th>Progress</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-weight:500">Aaliyah Johnson</span></td>
+            <td>12 min</td>
+            <td>1.2</td>
+            <td><span class="badge badge-teal">89%</span></td>
+            <td><i class="ti ti-circle-check" style="color:var(--teal)"></i></td>
+            <td><div class="progress-bar" style="width:89px"></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500">Marcus Chen</span></td>
+            <td>18 min</td>
+            <td>2.1</td>
+            <td><span class="badge badge-amber">72%</span></td>
+            <td><i class="ti ti-circle-check" style="color:var(--teal)"></i></td>
+            <td><div class="progress-bar" style="width:72px;background:var(--amber)"></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500">Sofia Reyes</span></td>
+            <td>27 min</td>
+            <td>2.8</td>
+            <td><span class="badge badge-coral">48%</span></td>
+            <td><i class="ti ti-circle-dashed" style="color:var(--gray-200)"></i></td>
+            <td><div class="progress-bar" style="width:48px;background:var(--coral)"></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500">Ethan Park</span></td>
+            <td>9 min</td>
+            <td>1.0</td>
+            <td><span class="badge badge-teal">95%</span></td>
+            <td><i class="ti ti-circle-check" style="color:var(--teal)"></i></td>
+            <td><div class="progress-bar" style="width:95px"></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500">Lena Müller</span></td>
+            <td>21 min</td>
+            <td>1.9</td>
+            <td><span class="badge badge-amber">64%</span></td>
+            <td><i class="ti ti-circle-check" style="color:var(--teal)"></i></td>
+            <td><div class="progress-bar" style="width:64px;background:var(--amber)"></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500">Kwame Asante</span></td>
+            <td>15 min</td>
+            <td>1.4</td>
+            <td><span class="badge badge-teal">81%</span></td>
+            <td><i class="ti ti-circle-check" style="color:var(--teal)"></i></td>
+            <td><div class="progress-bar" style="width:81px"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+/* NAV */
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.role-badge').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-tab')[{instructor:0,student:1,analytics:2}[p]].classList.add('active');
+  if(p==='instructor') document.querySelectorAll('.role-badge')[0].classList.add('active');
+  if(p==='student') document.querySelectorAll('.role-badge')[1].classList.add('active');
+}
+
+/* SIDEBAR VIDEO SELECT */
+function selectVideo(el,title,dur,qs,cat){
+  document.querySelectorAll('.video-item').forEach(v=>v.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('inst-video-title').textContent=title+' · '+dur;
+  const n=parseInt(qs);
+  const tl=document.getElementById('tl-fill');
+  const tm1=document.getElementById('tm1');
+  const tm2=document.getElementById('tm2');
+  if(n===0){tl.style.width='100%';tm1.style.display='none';tm2.style.display='none';}
+  else if(n===1){tl.style.width='100%';tm1.style.display='none';tm2.style.display='flex';}
+  else{tl.style.width='50%';tm1.style.display='flex';tm2.style.display='flex';}
+}
+
+/* AI PANEL */
+function toggleAI(){
+  const p=document.getElementById('ai-panel');
+  p.classList.toggle('open');
+}
+function selectBloom(el){
+  document.querySelectorAll('#bloom-chips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  regenerate();
+}
+const suggestions=[
+  {domain:'Remember',format:'Multiple choice',text:'"What does the <code>=</code> symbol mean in a programming assignment statement?"',note:'Placement: After section 1 (~3:42) — just after the concept of variable assignment is introduced.'},
+  {domain:'Understand',format:'Fill in the blank / Flowchart',text:'"Complete the dependency flowchart: what must a student learn before Basic Control Flow?"',note:'Placement: End of video (~7:25) — after all examples have been shown.'},
+  {domain:'Apply',format:'Discussion',text:'"A classmate says that <code>x = x + 1</code> is impossible because a variable can\'t equal itself plus one. How would you explain what this line actually does?"',note:'Placement: End of video — best after students see mutation examples.'},
+  {domain:'Analyze',format:'Multiple choice',text:'"Which of the following Python statements would produce an error, and why?"',note:'Placement: After section 2 (~5:30) — once students have seen naming rules.'},
+  {domain:'Evaluate',format:'Discussion',text:'"A colleague uses single-letter variable names like <code>a</code>, <code>b</code>, <code>c</code> throughout their code. What are the trade-offs of this naming approach?"',note:'Placement: End of video — pairs well with the section on meaningful naming.'},
+  {domain:'Create',format:'Reflection',text:'"Describe a dataset you work with in your own field. What variable names would you choose to represent its key attributes, and why?"',note:'Placement: End of video — an open reflective prompt to connect to the student\'s discipline.'},
+];
+let sugIdx=0;
+function regenerate(){
+  const level=document.querySelector('#bloom-chips .chip.on')?.textContent||'Remember';
+  const match=suggestions.find(s=>s.domain===level)||suggestions[0];
+  sugIdx=suggestions.indexOf(match);
+  document.getElementById('ai-result').innerHTML=`<strong>Suggested for section 1 (0:00–3:42)</strong><br>Format: ${match.format} &nbsp;·&nbsp; Cognitive level: ${match.domain}<br><br>${match.text}<br><br><em style="color:var(--text-muted)">${match.note}</em>`;
+}
+function useAISuggestion(){
+  const s=suggestions[sugIdx];
+  document.getElementById('q-text').value=s.text.replace(/<[^>]+>/g,'').replace(/["""]/g,'');
+  toggleAI();
+}
+
+/* MARKER CLICK */
+function editMarker(idx){
+  const labels=['Checkpoint 1 · at 3:42','Checkpoint 2 · at end (7:25)'];
+  document.getElementById('q-editor-label').textContent=labels[idx];
+}
+
+/* Q TYPE */
+function setQType(btn,type){
+  document.querySelectorAll('.qtype-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('mc-section').style.display=type==='mc'?'block':'none';
+  document.getElementById('fib-section').style.display=type==='fib'?'block':'none';
+  document.getElementById('discuss-section').style.display=type==='discuss'?'block':'none';
+  document.getElementById('reflect-section').style.display=type==='reflect'?'block':'none';
+  document.getElementById('explanation-section').style.display=(type==='discuss'||type==='reflect')?'none':'block';
+}
+function setFibMode(mode){
+  document.getElementById('fib-mode-text').classList.toggle('on', mode==='text');
+  document.getElementById('fib-mode-flow').classList.toggle('on', mode==='flow');
+  document.getElementById('fib-text-editor').style.display=mode==='text'?'block':'none';
+  document.getElementById('fib-flow-editor').style.display=mode==='flow'?'block':'none';
+}
+function addChoice(){
+  const wrap=document.getElementById('choices-wrap');
+  const row=document.createElement('div');
+  row.className='choice-row';
+  row.innerHTML='<input type="radio" name="correct" class="choice-radio"><input class="input" style="flex:1" placeholder="Add answer option..."><button class="choice-delete" onclick="this.parentNode.remove()"><i class="ti ti-x"></i></button>';
+  wrap.appendChild(row);
+}
+
+/* STUDENT MC */
+let stuSelected=null;
+let stuAttempts=0;
+const correctAns='a';
+
+function stuSelect(opt){
+  if(document.getElementById('stu-submit-btn').disabled) return;
+  stuSelected=opt;
+  ['a','b','c','d'].forEach(o=>{
+    const el=document.getElementById('stu-opt-'+o);
+    if(!el.classList.contains('correct')&&!el.classList.contains('wrong'))
+      el.classList.remove('selected');
+  });
+  document.getElementById('stu-opt-'+opt).classList.add('selected');
+}
+function stuSubmit(){
+  if(!stuSelected) return;
+  stuAttempts++;
+  const fb=document.getElementById('stu-feedback');
+  fb.style.display='block';
+  const dots=[document.getElementById('dot-1'),document.getElementById('dot-2'),document.getElementById('dot-3')];
+  if(stuSelected===correctAns){
+    document.getElementById('stu-opt-a').className='mc-option correct';
+    document.getElementById('stu-ltr-a').style.cssText='background:var(--teal);color:#fff';
+    fb.innerHTML='<div class="feedback-box feedback-correct"><strong><i class="ti ti-circle-check"></i> Correct!</strong> In Python, <code>=</code> is the assignment operator — it stores the value on the right into the variable on the left. This is different from <code>==</code>, which is used to compare two values for equality.</div>';
+    document.getElementById('stu-submit-btn').disabled=true;
+    document.getElementById('stu-submit-btn').style.opacity='.4';
+    document.getElementById('stu-continue-btn').style.display='inline-flex';
+    dots.forEach(d=>d.classList.remove('current'));
+    dots[stuAttempts-1].className='attempt-dot correct';
+  } else {
+    document.getElementById('stu-opt-'+stuSelected).className='mc-option wrong';
+    const prev=dots[stuAttempts-1];
+    if(prev){prev.classList.remove('current');prev.classList.add('used');}
+    const next=dots[stuAttempts];
+    if(next) next.classList.add('current');
+    if(stuAttempts>=3){
+      document.getElementById('stu-opt-a').className='mc-option correct';
+      fb.innerHTML='<div class="feedback-box feedback-wrong"><strong>No more attempts.</strong> The correct answer is <strong>A</strong>. In programming, <code>=</code> is the assignment operator — it puts a value into a variable. Use <code>==</code> to test if two values are the same.</div>';
+      document.getElementById('stu-submit-btn').disabled=true;
+      document.getElementById('stu-submit-btn').style.opacity='.4';
+      document.getElementById('stu-continue-btn').style.display='inline-flex';
+    } else {
+      const left=3-stuAttempts;
+      fb.innerHTML=`<div class="feedback-box feedback-wrong"><strong>Not quite.</strong> Hint: think about what happens to the variable's value after this line runs. ${left} attempt${left!==1?'s':''} remaining.</div>`;
+      stuSelected=null;
+    }
+  }
+}
+function stuContinue(){
+  document.getElementById('stu-mc').style.display='none';
+  document.getElementById('stu-fib').style.display='block';
+  document.getElementById('stu-attempts').innerHTML='<span class="badge badge-purple"><i class="ti ti-sitemap"></i> Checkpoint 2 · flowchart</span>';
+  document.querySelector('.player-section-badge').textContent='⏩ Resuming... pausing again at end of video';
+  document.querySelector('.progress-fill').style.width='100%';
+  document.querySelector('.player-label').textContent='Assignments & Naming – Video 1  ·  7:25 / 7:25';
+}
+
+/* FLOWCHART TAB SWITCH */
+function switchFCTab(tab){
+  document.getElementById('fc-tab-flow').classList.toggle('on', tab==='flow');
+  document.getElementById('fc-tab-text').classList.toggle('on', tab==='text');
+  document.getElementById('fc-flow-tab').style.display=tab==='flow'?'block':'none';
+  document.getElementById('fc-text-tab').style.display=tab==='text'?'block':'none';
+}
+
+/* ===== FLOWCHART DRAG & DROP (SVG foreignObject version) ===== */
+let draggingChip = null;
+let fcAttempts = 0;
+let fcFilled = {};
+
+const fcCorrect = {
+  b1: 'Assignments & Naming',
+  b2: 'Calling Built-in Functions',
+  b3: 'Conditional Row Selection'
+};
+
+function fcDragStart(e,el){
+  draggingChip=el;
+  el.classList.add('dragging');
+  e.dataTransfer.setData('text/plain', el.dataset.label);
+  e.dataTransfer.effectAllowed='move';
+}
+document.addEventListener('dragend',()=>{
+  document.querySelectorAll('.fc-chip').forEach(c=>c.classList.remove('dragging'));
+});
+function fcDragOver(e,el){
+  e.preventDefault();
+  e.dataTransfer.dropEffect='move';
+  el.classList.add('drag-over');
+}
+function fcDragLeave(e,el){
+  el.classList.remove('drag-over');
+}
+function fcDrop(e,el,slot){
+  e.preventDefault();
+  el.classList.remove('drag-over');
+  if(el.classList.contains('fc-fo-correct')) return;
+  const label=e.dataTransfer.getData('text/plain');
+  if(fcFilled[slot]){
+    const old=fcFilled[slot];
+    document.querySelectorAll('.fc-chip').forEach(c=>{if(c.dataset.label===old) c.classList.remove('used');});
+  }
+  fcFilled[slot]=label;
+  el.textContent=label;
+  el.classList.remove('fc-fo-blank');
+  el.classList.add('fc-fo-filled');
+  if(draggingChip) draggingChip.classList.add('used');
+  draggingChip=null;
+}
+
+function fcSubmit(){
+  const slots=Object.keys(fcCorrect);
+  if(slots.some(s=>!fcFilled[s])){
+    showFcFeedback('warn','Fill in all 3 blank nodes before checking.');
+    return;
+  }
+  fcAttempts++;
+  const dots=['fc-dot-1','fc-dot-2','fc-dot-3'].map(id=>document.getElementById(id));
+  let allCorrect=true;
+  const wrongs=[];
+  slots.forEach(slot=>{
+    const el=document.getElementById('fob'+slot.replace('b',''));
+    const isRight=fcFilled[slot]===fcCorrect[slot];
+    if(isRight){
+      el.classList.remove('fc-fo-filled','fc-fo-blank','fc-fo-wrong');
+      el.classList.add('fc-fo-correct');
+    } else {
+      el.classList.remove('fc-fo-filled','fc-fo-blank');
+      el.classList.add('fc-fo-wrong');
+      allCorrect=false;
+      wrongs.push(slot);
+    }
+  });
+  if(allCorrect){
+    showFcFeedback('correct','<strong>Correct!</strong> You\'ve mapped the dependency chain accurately. <strong>Assignments & Naming</strong> must come first (you need variables before conditionals), <strong>Calling Built-in Functions</strong> feeds into Control Flow, and <strong>Conditional Row Selection</strong> applies it to data filtering.');
+    document.getElementById('fc-submit-btn').disabled=true;
+    document.getElementById('fc-submit-btn').style.opacity='.4';
+    document.getElementById('fc-reset-btn').style.display='none';
+    document.getElementById('fc-continue-btn').style.display='inline-flex';
+    dots.forEach(d=>d.classList.remove('current'));
+    if(dots[fcAttempts-1]) dots[fcAttempts-1].className='attempt-dot correct';
+  } else {
+    const prev=dots[fcAttempts-1];
+    if(prev){prev.classList.remove('current');prev.classList.add('used');}
+    const next=dots[fcAttempts];
+    if(next) next.classList.add('current');
+    if(fcAttempts>=3){
+      const hints={b1:'<strong>Assignments & Naming</strong> — variables must be understood before any conditional.',b2:'<strong>Calling Built-in Functions</strong> — functions are invoked inside control-flow blocks.',b3:'<strong>Conditional Row Selection</strong> — it applies if/else logic to filter dataframes.'};
+      showFcFeedback('wrong','No more attempts. '+wrongs.map(s=>hints[s]).join(' '));
+      document.getElementById('fc-submit-btn').disabled=true;
+      document.getElementById('fc-submit-btn').style.opacity='.4';
+      document.getElementById('fc-continue-btn').style.display='inline-flex';
+    } else {
+      const left=3-fcAttempts;
+      wrongs.forEach(slot=>{
+        const el=document.getElementById('fob'+slot.replace('b',''));
+        const stuck=fcFilled[slot];
+        document.querySelectorAll('.fc-chip').forEach(c=>{if(c.dataset.label===stuck) c.classList.remove('used');});
+        delete fcFilled[slot];
+        el.classList.remove('fc-fo-filled','fc-fo-wrong','fc-fo-correct');
+        el.classList.add('fc-fo-blank');
+        el.textContent='＋ Drop here';
+        el.ondragover=function(ev){fcDragOver(ev,this);};
+        el.ondragleave=function(ev){fcDragLeave(ev,this);};
+        el.ondrop=function(ev){fcDrop(ev,this,slot);};
+      });
+      showFcFeedback('wrong',wrongs.length+' node'+(wrongs.length>1?'s are':' is')+' incorrect (shown in red) — those labels were returned to the bank. '+left+' attempt'+(left!==1?'s':'')+' left.<br><small style="opacity:.75">Hint: think about what you need to know <em>before</em> writing an if/else statement.</small>');
+    }
+  }
+}
+
+function showFcFeedback(type,html){
+  const fb=document.getElementById('fc-feedback');
+  fb.style.display='block';
+  const s={correct:'background:#E1F5EE;border:1px solid #1D9E75;color:#085041',wrong:'background:#FAECE7;border:1px solid #D85A30;color:#993C1D',warn:'background:#FAEEDA;border:1px solid #BA7517;color:#633806'};
+  fb.innerHTML=`<div style="border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6;${s[type]}">${html}</div>`;
+}
+
+function fcReset(){
+  fcFilled={};
+  fcAttempts=0;
+  document.querySelectorAll('.fc-chip').forEach(c=>c.classList.remove('used'));
+  ['b1','b2','b3'].forEach(slot=>{
+    const el=document.getElementById('fob'+slot.replace('b',''));
+    el.classList.remove('fc-fo-filled','fc-fo-correct','fc-fo-wrong');
+    el.classList.add('fc-fo-blank');
+    el.textContent='＋ Drop here';
+    el.ondragover=function(ev){fcDragOver(ev,this);};
+    el.ondragleave=function(ev){fcDragLeave(ev,this);};
+    el.ondrop=function(ev){fcDrop(ev,this,slot);};
+  });
+  document.getElementById('fc-feedback').style.display='none';
+  document.getElementById('fc-submit-btn').disabled=false;
+  document.getElementById('fc-submit-btn').style.opacity='1';
+  document.getElementById('fc-reset-btn').style.display='inline-flex';
+  document.getElementById('fc-continue-btn').style.display='none';
+  ['fc-dot-1','fc-dot-2','fc-dot-3'].forEach((id,i)=>{
+    document.getElementById(id).className='attempt-dot'+(i===0?' current':'');
+  });
+}
+
+function fcContinue(){
+  document.getElementById('stu-fib').innerHTML='<div style="border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.6;background:#E1F5EE;border:1px solid #1D9E75;color:#085041"><strong>✓ All checkpoints complete!</strong> You\'ve finished Assignments & Naming and correctly mapped its place in the OCCTIVE dependency chain. You\'re ready for <strong>Basic Control Flow</strong>.</div>';
+}
+
+/* TEXT FIB */
+function checkFib(){
+  const b1=document.getElementById('blank1').value.trim().toLowerCase();
+  const b2=document.getElementById('blank2').value.trim().toLowerCase();
+  const b3=document.getElementById('blank3').value.trim().toLowerCase();
+  const fb=document.getElementById('fib-feedback');
+  fb.style.display='block';
+  const ok1=b1.includes('assignment')&&b1.includes('naming')||b1.includes('variable');
+  const ok2=b2.includes('type')||b2.includes('operation')||b2.includes('basic');
+  const ok3=b3.includes('control')||b3.includes('flow')||b3.includes('calling');
+  if(ok1&&ok2&&ok3){
+    fb.innerHTML='<div class="feedback-box feedback-correct"><strong>Correct!</strong> Well done — you understand the dependency chain for Basic Control Flow.</div>';
+  } else {
+    fb.innerHTML='<div class="feedback-box feedback-wrong"><strong>Not quite.</strong> Expected: "Assignments & Naming" → "Basic Types & Operations" → "Calling Built-in Functions". Try the flowchart for a visual guide.</div>';
+  }
+}
+</script>
+</body>
+</html>
